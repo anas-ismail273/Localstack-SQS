@@ -1,0 +1,29 @@
+version: '2.2'
+
+services:
+
+  interview-localstack:
+    image: localstack/localstack
+    ports:
+      - "4567-4597:4567-4597"
+      - "4566:4566"
+    environment:
+      - DEFAULT_REGION=ap-southeast-1
+      - EDGE_PORT=4566
+      - SERVICES=sqs
+      - DEBUG=${DEBUG- }
+      - DATA_DIR=${DATA_DIR- }
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    tty: true
+    stdin_open: true
+  
+  mongo:
+    image: mongo
+    restart: always
+    command: bash -c 'pip install pymongo'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      ME_CONFIG_MONGODB_URL: mongodb://root:root@mongo:27017/
